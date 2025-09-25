@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat Room</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+ 
+
+
+<div class="chat-container">
+    <div class="chat-header"><a href="{% url "friends" %}"><i class="fa-solid fa-xmark" ></i></a> Logged in as {{ user.username }}  </div>
+
+    <div id="chat-messages" class="chat-messages">
+      <!-- Messages will appear here -->
+      {% for chat in chats %}
+      {% if chat.sender.username == user.username %}
+        <div class="message sent"><span>{{ chat.content }}</span></div>
+      {% else %}
+        <div class="message received"><span>{{ chat.content }}</span></div>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="chat-input-area">
+      <input id="chat-message-input" type="text" placeholder="Type a message..." autocomplete="off">
+      <button id="chat-message-submit">Send</button>
+    </div>
+  </div>
+<script>
+    const currentUsername = "{{ user.username }}";
+    const roomName = "{{ room_name }}";
+    const chatSocket = new WebSocket(
+        'ws://' + window.location.host + '/ws/chat/' + roomName + '/'
+    );
+       //look at this code 
+    chatSocket.onmessage = function(e) {
+        const data = JSON.parse(e.data);
+        //document.querySelector('#chat-messages').innerHTML += `<div>${data.message}</div>`;
+        console.log("Incoming message:", data.message);
+        console.log("From username:", data.username);
+        console.log("Current user:", currentUsername);
+        const isSender = data.username ===currentUsername;
+
+        //const isSender = data.username === "{{ request.user.username }}";
+        const chatMessages = document.querySelector('#chat-messages');
+        const messageClass = isSender ? 'sent' : 'received';
+        const messageHTML = `
+              <div class="message ${messageClass}">
+              <span>${data.message}</span>
+            </div>
+    `;
+
+    chatMessages.innerHTML += messageHTML;
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+};
+    
+
+    document.querySelector('#chat-message-submit').onclick = function(e) {
+        const messageInputDom = document.querySelector('#chat-message-input');
+        const message = messageInputDom.value;
+        chatSocket.send(JSON.stringify({ 'message': message }));
+        messageInputDom.value = '';
+    };
+
+
+    
+  
+  
+</script>
+</body>
+</html>

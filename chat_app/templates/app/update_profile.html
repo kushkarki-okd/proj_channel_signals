@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static "update_profile.css" %}">
+</head>
+<body>
+    <div class="signup-box">
+        <div class="signup-header"><small>update profile</small></div>
+        <div class="signup-body">
+          <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <br>
+            {% for field in form %}
+            {{field}}
+            {% endfor %}
+            <br> <button>submmit</button><br>
+
+            
+        </form>
+        </div>
+      </div>
+    
+</body>
+</html>

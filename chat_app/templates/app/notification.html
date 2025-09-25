@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="{% static 'suggestion.css' %}">
+</head>
+<body>
+    {% include "app/header.html" %}
+    {% block content %}
+    <br>
+    <h2 style="text-align: center;">Notifications</h2>
+    <div class="container">
+        {% if notifications %}
+            {% for note in notifications %}
+                <div class="user-card">
+                    <div class="user-info">
+                        {% if note.sender.profile.profile_picture %}
+                            <img src="{{ note.sender.profile.profile_picture.url }}" alt="{{ note.sender.username }}'s profile picture">
+                        {% else %}
+                            <img src="{% static 'img/default.jpg' %}" alt="Default profile picture">
+                        {% endif %}
+                        <div>
+                            <strong>{{ note.sender.username }}</strong><br>
+                            {{ note.message }}<br>
+                            <small>{{ note.timestamp|timesince }} ago</small>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center;">No new notifications</p>
+        {% endif %}
+    </div>
+    {% endblock content %}
+</body>
+</html>

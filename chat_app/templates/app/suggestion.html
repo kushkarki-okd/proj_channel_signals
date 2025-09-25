@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Friend Suggestions</title>
+    <link rel="stylesheet" href="{% static 'suggestion.css' %}">
+    
+</head>
+<body>
+    {% include "app/header.html" %}
+    {% block content %}
+    <br>
+    <center><p><b>your requet</b></p></center>
+    <div class="container">
+    <div class="user-card" >
+    
+    {% for req in received_requests %}
+    <div class="user-info">
+       
+        {% if user.profile.profile_picture %}
+            <img src="{{ user.profile.profile_picture.url }}" alt="{{ user.username }}'s profile picture">
+        {% else %}
+            <img src="{% static 'img/default.jpg' %}" alt="Default profile picture">
+        {% endif %}
+        <div><strong>{{ req.sender.username }}</strong></div>
+    </div>
+      <div class="button_upp">
+        <form method="post" action="{% url 'handle_action' 'accept' req.sender.id %}">
+            {% csrf_token %}
+            <button type="submit" class="Accept">Accept</button>
+        </form>
+
+        <form method="post" action="{% url 'handle_action' 'reject' req.sender.id %}">
+            {% csrf_token %}
+            <button type="submit" class="Reject">Reject</button>
+        </form>
+    </div>
+    </div>
+{% empty %}
+    <p></p>
+{% endfor %}
+
+
+    {% comment %}
+      request send garney 
+    {% endcomment %}
+
+    <div class="container">
+
+        <h2>People You May Know</h2>
+        {% for user in users %}
+      <div class="user-card" id="user-{{ user.id }}">
+        <div class="user-info">
+            {% if user.profile.profile_picture %}
+                <img src="{{ user.profile.profile_picture.url }}" alt="{{ user.username }}'s profile picture">
+            {% else %}
+                <img src="{% static 'img/default.jpg' %}" alt="Default profile picture">
+            {% endif %}
+            <div><strong>{{ user.username }}</strong></div>
+        </div>
+        <div class="user-actions">
+            {% if user.id in sent_requests %}
+                <button type="button" class="btn-add disable" disabled>Request sent</button>
+
+                <form method="post" action="{% url 'handle_action' 'remove' user.id %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-remove">Cancel request</button>
+                </form>
+            {% else %}
+                <button type="button" class="btn-add" data-id="{{ user.id }}">Add Friend</button>
+
+                <form method="post" action="{% url 'handle_action' 'remove' user.id %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-remove">Remove</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+
+{% endfor %}
+
+       
+    </div>
+    <script>
+    console.log("JS Loaded ✅");
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                // Does this cookie string begin with the name we want?
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+}
+const csrftoken = getCookie('csrftoken');
+        //selectors
+        let add_btn =document.querySelectorAll(".btn-add")
+        let cancel_btn =document.querySelectorAll(".btn-remove")
+
+    async function postJson(data, btn) {
+            let url = "{% url 'send_request' %}";
+
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrftoken
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        console.log('Success:', result);
+
+        // Disable the add friend button
+        btn.innerText = "Request sent";
+        btn.classList.add("disable");
+        btn.disabled = true;
+
+        // Create a new cancel request form
+        const userId = btn.dataset.id;
+
+        const cancelForm = document.createElement('form');
+        cancelForm.method = "post";
+        cancelForm.action = `/dashboard/remove/${userId}/`; // Adjust if your URL format differs
+        cancelForm.style.display = "inline";
+        cancelForm.innerHTML = `
+            <input type="hidden" name="csrfmiddlewaretoken" value="${csrftoken}">
+            <button type="submit" class="btn-remove">Cancel request</button>
+        `;
+
+        // Replace the existing Remove button form (if any) or append it
+        const actionsDiv = btn.parentElement;
+        const oldForm = btn.nextElementSibling;
+        if (oldForm && oldForm.tagName === 'FORM') {
+            actionsDiv.replaceChild(cancelForm, oldForm);
+        } else {
+            actionsDiv.appendChild(cancelForm);
+        }
+
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+
+ 
+      
+
+      //looping through the add friend buttom
+      for (let btn of add_btn){
+        btn.addEventListener("click",send_request)
+      }
+
+     function send_request(e){
+        const btn=e.target
+        console.log(e.target)
+        const data={ id: e.target.dataset.id };
+        postJson(data,btn);
+        
+      }
+
+    </script>
+    {% endblock content %}
+</body>
+</html>

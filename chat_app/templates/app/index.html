@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static "index.css" %}">
+    <title>Document</title>
+</head>
+<body>
+   <div class="nav-bar">
+    <div class="nab-comp">
+       <div class="login">
+       <button> <a href="{% url "login_view" %}">login</a></button> 
+       </div>
+       <div class="signup">
+        <button><a href="{% url "signup" %}">signup</a></button>
+       </div>
+    </div>
+   </div>
+
+    <section>
+        <center><span>WELCOME TO MY WEB-APP</span></center>
+
+    </section>
+ 
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* General Page Styling */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(45deg, #3c14c8, #d9def2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+  }
+  
+  /* Chat container */
+  .chat-container {
+    background: #ffffff;
+    width: 400px;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Chat header */
+  .chat-header {
+    background: #336fae;
+    color: white;
+    padding: 20px;
+    font-size: 20px;
+    text-align: center;
+    font-weight: bold;
+  }
+  
+  /* Chat messages area */
+  .chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f7f7f7;
+  }
+  
+  /* Each message */
+  .message {
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: #ffdde1;
+    border-radius: 10px;
+    max-width: 70%;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  /* Input area */
+  .chat-input-area {
+    display: flex;
+    padding: 10px;
+    background: #ffe0e9;
+  }
+  
+  /* Text input */
+  #chat-message-input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #7d6ca2;
+    border-radius: 8px;
+    outline: none;
+  }
+  
+  /* Send button */
+  #chat-message-submit {
+    background-color: #287dc8;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    margin-left: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  #chat-message-submit:hover {
+    background-color: #287dc8;
+  }
+  
+  /* Message animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .message {
+    padding: 10px;
+    margin: 5px 0;
+    max-width: 70%;
+    border-radius: 10px;
+    clear: both;
+}
+
+.sent {
+    background-color: #007bff; /* blue */
+    color: white;
+    margin-left: auto;
+    text-align: right;
+}
+
+.received {
+    background-color: #28a745; /* green */
+    color: white;
+    margin-right: auto;
+    text-align: left;
+}

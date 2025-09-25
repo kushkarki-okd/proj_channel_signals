@@ -1,0 +1,75 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #095ad3;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #095ad3;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.user-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 15px;
+    justify-content: space-between;
+}
+.user-info {
+    display: flex;
+    align-items: center;
+}
+.user-info img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+.user-actions button {
+    padding: 8px 12px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.button_upp {
+    padding: 8px 12px;
+    margin-left: 10px;
+    border: none;
+    display: block ruby;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.button_upp button{
+    padding:8px  10px;
+    width:100%;
+    border-radius: 8px;
+}
+.btn-add {
+    background-color: #1877f2;
+    color: white;
+}
+.Accept{
+    background-color: #1877f2;
+    color: white;
+}
+.btn-remove {
+    background-color: #e4e6eb;
+    color: #050505;
+}
+.Reject{
+    background-color: #e4e6eb;
+    color: #050505;
+}

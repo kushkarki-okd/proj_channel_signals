@@ -1,0 +1,23 @@
+body{
+    margin:auto;
+    background-color: #1c1c8e;
+    
+    align-items: center;
+
+}
+.image {
+    align-items: center;
+    height:auto ;
+}
+.image img{
+    height: 400px;
+    width: 300px;
+    align-items: center;
+    justify-content: center;
+}
+strong{
+    align-items: center;
+    color: aliceblue;
+    font-weight: 30px;
+    padding: 400px;
+}

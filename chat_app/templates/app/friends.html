@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Friends</title>
+    <link rel="stylesheet" href="{% static 'suggestion.css' %}">
+</head>
+<body>
+    {% include "app/header.html" %}
+    {% block content %}
+    <br>
+    <h2 style="text-align: center;"></h2>
+    <div class="container">
+        {% if friends %}
+            {% for friend in friends %}
+                {% if friend.username %}
+                    <a href="{% url 'chat_with_friend' friend.username %}" style="text-decoration: none; color: inherit;">
+                        <div class="user-card">
+                            <div class="user-info">
+                                {% if friend.profile.profile_picture %}
+                                    <img src="{{ friend.profile.profile_picture.url }}" alt="{{ friend.username }}'s profile picture">
+                                {% else %}
+                                    <img src="{% static 'img/default.jpg' %}" alt="Default profile picture">
+                                {% endif %}
+                                <div><strong>{{ friend.username }}</strong></div>
+                            </div>
+                        </div>
+                    </a>
+                {% else %}
+                    <p style="text-align: center;">No friend data available.</p>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center;">You have no friends yet.</p>
+        {% endif %}
+    </div>
+    {% endblock content %}
+</body>
+</html>

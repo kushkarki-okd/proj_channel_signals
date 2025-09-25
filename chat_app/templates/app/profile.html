@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile</title>
+  <link rel="stylesheet" href="{% static 'profile.css' %}">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <body>
+        {% include "app/header.html" %}
+        {% block content %}
+        <div class="main-container">
+          <div class="profile-card">
+            <div class="profile-header">
+              {% if user.profile.profile_picture %}
+                <img src="{{ user.profile.profile_picture.url }}" alt="{{ user.username }}'s profile picture">
+              {% else %}
+                <img src="{% static 'img/default.jpg' %}" alt="Default profile picture">
+              {% endif %}
+            </div>
+            <div class="profile-body">
+              <h2>{{ user.username }}</h2>
+              <p>{{ user.first_name }} {{ user.last_name }}</p>
+            </div>
+          </div>
+        </div>
+        {% endblock content %}
+      </body>
+      
+  <script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('action-btn');
+        btn.addEventListener('click', () => {
+          alert('This will open the edit profile page or send a friend request.');
+          // You can redirect using: window.location.href = '/edit-profile/';
+        });
+      });
+      
+  </script>
+  
+
+</body>
+</html>

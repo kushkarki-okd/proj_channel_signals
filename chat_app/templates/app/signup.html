@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static "signup.css" %}">
+</head>
+<body>
+    <div class="signup-box">
+        <div class="signup-header"><small>Sign Up to enter</small></div>
+        <div class="signup-body">
+          <form action="" method="POST">
+            {% csrf_token %}
+
+              {% for field in form %}
+              {% if field.errors %} 
+              {{field}}
+              <small>{{field.errors}}</small>
+              {% else %}
+              <br>
+              {{field}}
+              <br>
+
+              {% endif %}
+            
+              {% endfor %}
+        {% comment %}
+           
+          <input type="text" placeholder="Username" />
+          <input type="email" placeholder="Email" />
+          <input type="password" placeholder="Password" />
+          {% endcomment %}
+         <br> <button>signup</button><br>
+          <p>i have an account <a href="{% url 'login_view' %}">login</a></p>
+        </form>
+        </div>
+      </div>
+    
+</body>
+</html>
